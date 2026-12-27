@@ -1,8 +1,8 @@
 // Gasbag settings. This is the only file you need to edit.
 // While launchConfig is empty the site runs in practice mode with made-up coins.
 window.GASBAG = {
-  network: 'mainnet',        // 'mainnet' or 'devnet' (devnet is Solana's free test network)
-  workerUrl: '',             // your Cloudflare Worker, for example https://gasbag.yourname.workers.dev
+  network: 'devnet',         // 'mainnet' or 'devnet' (devnet is Solana's free test network)
+  workerUrl: 'https://gasbag-server.demonfuel14.workers.dev', // your Cloudflare Worker
   launchConfig: '',          // made on the owner page: yoursite/#/owner
   crewConfig: '',            // made on the owner page: the better rate for people who hold your coin
   officialMint: '',          // your own coin's contract address, once it exists
