@@ -17,7 +17,7 @@ const lam = n => BigInt(Math.floor(n * LAM)), units = n => BigInt(Math.floor(n *
 
 export class Live {
   constructor(cfg) { this.mode = 'live'; this.cfg = cfg; this.subs = new Set(); this.coins = new Map(); this.wallet = null; this.metaCache = new Map(); this.txCache = new Map(); this.running = true; this.owned = new Map(); }
-  get rpcUrl() { return this.cfg.workerUrl ? this.cfg.workerUrl.replace(/\/+$/, '') + '/rpc' : this.cfg.network === 'devnet' ? 'https://api.devnet.solana.com' : ''; }
+  get rpcUrl() { return this.cfg.network === 'devnet' ? 'https://api.devnet.solana.com' : this.cfg.workerUrl ? this.cfg.workerUrl.replace(/\/+$/, '') + '/rpc' : ''; } // the public test network blocks servers, so browsers ask it directly
   on(fn) { this.subs.add(fn); return () => this.subs.delete(fn); }
   emit(e) { this.subs.forEach(f => f(e)); }
   async load() {
